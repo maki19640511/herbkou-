@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ハーブ中国治療院 | 鍼灸・推拿（あんま・マッサージ・指圧）</title>
+  <style>
+    /* ── リセット & 変数 ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark:  #1b4332;
+      --green-mid:   #2d6a4f;
+      --green-light: #52b788;
+      --green-pale:  #b7e4c7;
+      --green-bg:    #f0faf5;
+      --gold:        #c9a84c;
+      --white:       #ffffff;
+      --text:        #1b4332;
+      --text-sub:    #4a7c59;
+      --shadow:      0 4px 24px rgba(27,67,50,.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Hiragino Mincho ProN","Yu Mincho","Georgia",serif; color: var(--text); background: var(--white); line-height: 1.8; }
+    img { max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── ナビ ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: var(--white);
+    }
+    .logo-text { font-size: 1.1rem; font-weight: 700; line-height: 1.3; color: var(--green-dark); }
+    .logo-sub { font-size: .68rem; color: var(--text-sub); letter-spacing: .06em; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a {
+      font-size: .88rem; color: var(--text-sub); letter-spacing: .05em;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s, color .2s;
+    }
+    nav a:hover { color: var(--green-mid); border-color: var(--green-mid); }
+    .nav-btn {
+      background: var(--green-mid); color: var(--white) !important;
+      padding: 7px 20px; border-radius: 20px; border-bottom: none !important;
+      transition: background .2s !important;
+    }
+    .nav-btn:hover { background: var(--green-dark) !important; }
+
+    /* ハンバーガー */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--green-dark); border-radius: 2px; transition: .3s; }
+
+    /* ── ヒーロー ── */
+    /* ── 桜アニメーション ── */
+    .sakura-wrap {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 9999;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -30px;
+      width: 12px; height: 10px;
+      background: #ffb7c5;
+      border-radius: 150% 0 150% 0;
+      opacity: 0;
+      animation: sakura-fall linear infinite;
+    }
+    .petal::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,.3);
+      border-radius: inherit;
+      transform: rotate(45deg);
+    }
+    @keyframes sakura-fall {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+      10%  { opacity: .9; }
+      90%  { opacity: .6; }
+      100% { opacity: 0; transform: translateY(105vh) rotate(720deg) translateX(80px); }
+    }
+
+    .hero {
+      min-height: 88vh;
+      background:
+        linear-gradient(to bottom, rgba(20,10,30,.55) 0%, rgba(30,20,10,.35) 60%, rgba(10,30,20,.5) 100%),
+        url('https://images.unsplash.com/photo-1522383225653-ed111181a951?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 80px 5vw;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(27,67,50,.4) 0%, rgba(45,106,79,.2) 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--green-pale); border-radius: 30px;
+      padding: 6px 22px; font-size: .8rem; color: var(--green-pale);
+      letter-spacing: .15em; margin-bottom: 30px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); color: var(--white); line-height: 1.35; margin-bottom: 18px; }
+    .hero h1 em { color: var(--green-pale); font-style: normal; }
+    .hero-tagline { font-size: 1.1rem; color: rgba(255,255,255,.9); margin-bottom: 10px; letter-spacing: .08em; }
+    .hero-sub { font-size: .95rem; color: rgba(255,255,255,.75); margin-bottom: 44px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--white);
+      padding: 14px 38px; border-radius: 30px;
+      font-size: 1rem; font-weight: 700; letter-spacing: .08em;
+      box-shadow: 0 4px 18px rgba(201,168,76,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.55); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.65); color: var(--white);
+      padding: 12px 34px; border-radius: 30px;
+      font-size: 1rem; letter-spacing: .06em;
+      transition: background .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-info {
+      margin-top: 52px; display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    }
+    .hero-info-item { text-align: center; color: rgba(255,255,255,.8); font-size: .82rem; }
+    .hero-info-num { font-size: 1.6rem; font-weight: 700; color: var(--green-pale); display: block; }
+
+    /* ── セクション共通 ── */
+    section { padding: 96px 5vw; }
+    .section-label { font-size: .75rem; letter-spacing: .2em; color: var(--green-light); text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 16px; }
+    .section-title span { color: var(--green-mid); }
+    .section-lead { color: var(--text-sub); max-width: 540px; margin-bottom: 56px; line-height: 1.9; }
+    .center { text-align: center; }
+    .center .section-lead { margin-left: auto; margin-right: auto; }
+    .divider { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin: 18px 0 0; }
+    .center .divider { margin: 18px auto 0; }
+
+    /* ── 休診予定 ── */
+    .kyushin { background: var(--green-bg); }
+    .kyushin-list {
+      max-width: 560px; margin: 40px auto 0;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .kyushin-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--white); border-radius: 12px;
+      padding: 16px 24px; box-shadow: var(--shadow);
+      border-left: 4px solid var(--green-light);
+    }
+    .kyushin-item.current { border-left-color: #e63946; }
+    .kyushin-date { font-size: 1rem; font-weight: 700; color: var(--green-dark); }
+    .kyushin-item.current .kyushin-date { color: #e63946; }
+    .kyushin-type { font-size: .82rem; padding: 4px 16px; border-radius: 20px; font-weight: 700; }
+    .kyushin-type.full { background: #fde8ea; color: #e63946; }
+    .kyushin-type.half { background: var(--green-bg); color: var(--green-mid); border: 1px solid var(--green-pale); }
+
+    /* ── 治療院の特徴 ── */
+    .features { background: var(--green-bg); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 56px; }
+    .feature-card {
+      background: var(--white); border-radius: 16px; padding: 36px 28px;
+      box-shadow: var(--shadow); border-top: 4px solid var(--green-light);
+      transition: transform .2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 1.08rem; margin-bottom: 10px; color: var(--green-dark); }
+    .feature-card p { font-size: .88rem; color: var(--text-sub); line-height: 1.8; }
+
+    /* ── 施術メニュー ── */
+    .menu { background: var(--white); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .menu-card {
+      border: 1px solid var(--green-pale); border-radius: 16px; overflow: hidden;
+      transition: box-shadow .2s;
+    }
+    .menu-card:hover { box-shadow: var(--shadow); }
+    .menu-card-header {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+      padding: 26px 24px; color: var(--white);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .menu-icon { font-size: 2.2rem; flex-shrink: 0; }
+    .menu-card-header h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .menu-card-header p { font-size: .8rem; opacity: .85; line-height: 1.6; }
+    .menu-body { padding: 26px 24px; }
+    .menu-body p { font-size: .9rem; color: var(--text-sub); line-height: 1.8; }
+
+    /* ── 料金 ── */
+    .pricing { background: var(--green-bg); }
+    .pricing-cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 56px; }
+    .price-card {
+      background: var(--white); border-radius: 20px; padding: 40px 36px;
+      box-shadow: var(--shadow); text-align: center; flex: 1; min-width: 220px; max-width: 280px;
+      border-top: 4px solid var(--green-light);
+      transition: transform .2s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border-top-color: var(--gold);
+      background: var(--green-dark); color: var(--white);
+    }
+    .price-card.featured .price-label { color: var(--green-pale); }
+    .price-card.featured .price-note { color: rgba(255,255,255,.7); }
+    .price-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .price-label { font-size: .78rem; letter-spacing: .15em; color: var(--text-sub); margin-bottom: 10px; }
+    .price-amount { font-size: 2.4rem; font-weight: 700; color: var(--green-dark); line-height: 1.1; }
+    .price-card.featured .price-amount { color: var(--gold); }
+    .price-unit { font-size: .85rem; }
+    .price-note { font-size: .78rem; color: var(--text-sub); margin-top: 14px; line-height: 1.6; }
+
+    /* ── 適応疾患 ── */
+    .conditions { background: var(--white); }
+    .conditions-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .conditions-text .section-lead { margin-bottom: 32px; }
+    .conditions-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cond-tag {
+      background: var(--green-bg); color: var(--green-dark);
+      border: 1px solid var(--green-pale);
+      padding: 6px 16px; border-radius: 20px; font-size: .85rem;
+      transition: background .2s, color .2s;
+    }
+    .cond-tag:hover { background: var(--green-mid); color: var(--white); }
+    .conditions-img {
+      background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+      border-radius: 20px; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; box-shadow: var(--shadow);
+    }
+
+    /* ── 院長紹介 ── */
+    .director { background: var(--green-bg); }
+    .director-inner {
+      display: grid; grid-template-columns: 280px 1fr; gap: 60px; align-items: center;
+      max-width: 860px; margin: 0 auto;
+    }
+    .director-avatar {
+      background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+      border-radius: 20px; aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; box-shadow: var(--shadow);
+    }
+    .director-role { font-size: .75rem; letter-spacing: .2em; color: var(--green-light); margin-bottom: 8px; }
+    .director-name { font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
+    .director-name-ruby { font-size: .85rem; color: var(--text-sub); margin-bottom: 24px; letter-spacing: .1em; }
+    .director-desc { font-size: .92rem; color: var(--text-sub); line-height: 1.9; margin-bottom: 20px; }
+    .director-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--white); color: var(--green-mid); font-size: .76rem; padding: 4px 14px; border-radius: 20px; border: 1px solid var(--green-pale); }
+
+    /* ── アクセス ── */
+    .access { background: var(--white); }
+    .access-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex; gap: 16px; padding: 18px 0;
+      border-bottom: 1px solid var(--green-bg);
+    }
+    .info-list li:first-child { border-top: 1px solid var(--green-bg); }
+    .info-icon { font-size: 1.2rem; width: 24px; text-align: center; color: var(--green-mid); flex-shrink: 0; margin-top: 2px; }
+    .info-label { font-size: .72rem; color: var(--text-sub); margin-bottom: 4px; letter-spacing: .06em; }
+    .info-value { font-size: .95rem; line-height: 1.7; }
+    .info-value a { color: var(--green-mid); }
+    .closed-note { background: #fff3cd; border-left: 3px solid var(--gold); padding: 10px 16px; border-radius: 6px; font-size: .85rem; color: #7a5c00; margin-top: 6px; }
+    .map-container {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: var(--shadow); aspect-ratio: 4/3;
+      background: var(--green-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px; color: var(--text-sub);
+    }
+    .map-placeholder-icon { font-size: 3.5rem; }
+    .map-placeholder-text { font-size: .85rem; }
+    .map-link-btn {
+      background: var(--green-mid); color: var(--white);
+      padding: 10px 26px; border-radius: 20px; font-size: .9rem;
+      display: inline-block; transition: background .2s;
+    }
+    .map-link-btn:hover { background: var(--green-dark); }
+
+    /* ── CTAバナー ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      padding: 80px 5vw; text-align: center; color: var(--white);
+    }
+    .cta-banner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .cta-banner p { opacity: .85; margin-bottom: 36px; font-size: .95rem; }
+    .cta-tel { font-size: 2.2rem; font-weight: 700; letter-spacing: .1em; margin-bottom: 8px; }
+    .cta-tel a { color: var(--green-pale); }
+    .cta-hours { font-size: .82rem; opacity: .7; margin-bottom: 32px; }
+
+    /* ── フッター ── */
+    footer {
+      background: var(--green-dark); color: rgba(255,255,255,.65);
+      padding: 52px 5vw 28px; text-align: center;
+    }
+    .footer-logo { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .footer-sub { font-size: .78rem; margin-bottom: 8px; }
+    .footer-est { font-size: .75rem; opacity: .55; margin-bottom: 28px; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; font-size: .85rem; }
+    .footer-links a { color: rgba(255,255,255,.6); transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: .75rem; opacity: .45; }
+
+    /* ── コラム ── */
+    .column { background: var(--green-bg); }
+    .column-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .column-card {
+      background: var(--white); border-radius: 16px; padding: 32px 28px;
+      box-shadow: var(--shadow); border-top: 4px solid var(--green-light);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s;
+    }
+    .column-card:hover { transform: translateY(-4px); }
+    .column-icon { font-size: 2.2rem; }
+    .column-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--green-dark); }
+    .column-card p { font-size: .88rem; color: var(--text-sub); line-height: 1.85; }
+    .column-card.wide { grid-column: 1 / -1; border-top-color: var(--gold); }
+    .column-full-text {
+      font-size: .88rem; color: var(--text-sub); line-height: 1.95;
+      display: none; margin-top: 8px;
+      border-top: 1px solid var(--green-bg); padding-top: 16px;
+    }
+    .column-full-text.open { display: block; }
+    .column-card p.summary { margin-bottom: 0; }
+    .read-more-btn {
+      align-self: flex-start;
+      background: none; border: 1px solid var(--green-pale);
+      color: var(--green-mid); font-size: .82rem;
+      padding: 5px 16px; border-radius: 20px; cursor: pointer;
+      transition: background .2s, color .2s; font-family: inherit;
+    }
+    .read-more-btn:hover { background: var(--green-mid); color: var(--white); }
+
+    /* ── 適応疾患グループ ── */
+    .conditions-grouped { display: flex; flex-direction: column; gap: 16px; }
+    .cond-group-title { font-size: .82rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; letter-spacing: .04em; }
+    .conditions-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ── スクロールアニメ ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 860px) {
+      .conditions-inner, .director-inner { grid-template-columns: 1fr; }
+      .director-avatar { aspect-ratio: 16/7; font-size: 5rem; max-width: 100%; }
+      .conditions-img { display: none; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      nav.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--white); padding: 24px 5vw;
+        gap: 20px; border-bottom: 1px solid var(--green-pale); z-index: 99;
+      }
+      .access-inner { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .pricing-cards { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 桜の花びら ── -->
+<div class="sakura-wrap" id="sakuraWrap" aria-hidden="true"></div>
+
+<!-- ── ナビ ── -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">針</div>
+    <div>
+      <div class="logo-text">ハーブ中国治療院</div>
+      <div class="logo-sub">鍼灸・推拿（あんま・マッサージ・指圧）</div>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#features">当院について</a>
+    <a href="#menu">施術メニュー</a>
+    <a href="#pricing">料金</a>
+    <a href="#conditions">適応疾患</a>
+    <a href="#director">院長紹介</a>
+    <a href="#column">コラム・治療法</a>
+    <a href="#access">アクセス</a>
+    <a href="tel:0444332050" class="nav-btn">お電話はこちら</a>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ── ヒーロー ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">1980年開設 ─ 45年以上の実績</div>
+    <h1>鍼灸・推拿で<br><em>心身の不調を</em><br>根本から癒す</h1>
+    <p class="hero-tagline">ハーブ中国治療院</p>
+    <p class="hero-sub">
+      中国伝統医学に基づく鍼灸・推拿（あんま・マッサージ・指圧）で、<br>
+      慢性的な痛みや不調を丁寧に診ます。
+    </p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">施術メニューを見る</a>
+      <a href="#access" class="btn-outline">アクセス・営業時間</a>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <span class="hero-info-num">1980</span>開設年
+      </div>
+      <div class="hero-info-item">
+        <span class="hero-info-num">45<small style="font-size:1rem">年</small></span>の実績
+      </div>
+      <div class="hero-info-item">
+        <span class="hero-info-num">¥5,000</span>治療費（税込）
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 休診予定 ── -->
+<section class="kyushin">
+  <div class="center fade-up">
+    <div class="section-label">2026年 休診予定</div>
+    <h2 class="section-title">休診<span>スケジュール</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="kyushin-list fade-up">
+    <div class="kyushin-item current">
+      <span class="kyushin-date">4月15日(水)〜4月24日(金)</span>
+      <span class="kyushin-type full">休診</span>
+    </div>
+    <div class="kyushin-item">
+      <span class="kyushin-date">5月14日(木)</span>
+      <span class="kyushin-type half">午後休診</span>
+    </div>
+    <div class="kyushin-item">
+      <span class="kyushin-date">5月23日(土)</span>
+      <span class="kyushin-type half">午後休診</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 特徴 ── -->
+<section class="features" id="features">
+  <div class="center fade-up">
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">当院が<span>選ばれる理由</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🗓️</div>
+      <h3>1980年創業・長年の信頼</h3>
+      <p>昭和55年の開設以来、地域の皆様に寄り添い続けてきました。長年の臨床経験と実績が、確かな施術を支えています。</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🔍</div>
+      <h3>丁寧なカウンセリング</h3>
+      <p>初診時は症状・生活習慣・体質を丁寧にお伺いします。おひとりおひとりの状態に合わせた施術を行います。</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏅</div>
+      <h3>中国伝統医学の専門家</h3>
+      <p>中国医学の知識と技術を持つ院長が直接担当。鍼灸・推拿・指圧を組み合わせた本格的な施術を提供します。</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">💬</div>
+      <h3>わかりやすい説明</h3>
+      <p>施術内容・効果・注意点をわかりやすくご説明します。疑問や不安はどうぞ遠慮なくお申し付けください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 施術メニュー ── -->
+<section class="menu" id="menu">
+  <div class="center fade-up">
+    <div class="section-label">Treatment Menu</div>
+    <h2 class="section-title">施術<span>メニュー</span></h2>
+    <div class="divider"></div>
+    <p class="section-lead" style="margin-top:20px;">
+      中国伝統医学に基づく鍼灸・推拿を中心に、<br>
+      症状やご要望に合わせて最適な施術をご提案します。
+    </p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card fade-up">
+      <div class="menu-card-header">
+        <div class="menu-icon">🪡</div>
+        <div>
+          <h3>鍼灸治療</h3>
+          <p>経絡・ツボへの刺激で気血の流れを整え、自然治癒力を高めます</p>
+        </div>
+      </div>
+      <div class="menu-body">
+        <p>細い鍼や灸を用いて、全身のバランスを整えます。痛み・しびれ・自律神経の乱れなど幅広い症状に対応します。</p>
+      </div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-header">
+        <div class="menu-icon">🤲</div>
+        <div>
+          <h3>推拿（あんま・マッサージ・指圧）</h3>
+          <p>中国伝統の手技療法で筋肉・関節・経絡を整えます</p>
+        </div>
+      </div>
+      <div class="menu-body">
+        <p>揉む・押す・擦るなどの手技で筋肉のコリや関節の詰まりをほぐします。肩こり・腰痛・疲労回復に効果的です。</p>
+      </div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-header">
+        <div class="menu-icon">💆</div>
+        <div>
+          <h3>予防医学・健康維持</h3>
+          <p>定期的なケアで病気になりにくい体づくりをサポート</p>
+        </div>
+      </div>
+      <div class="menu-body">
+        <p>症状が出てからではなく、定期的な施術で体のバランスを保ち、免疫力・体力の向上を目指します。回数券（10回券）もご利用いただけます。</p>
+      </div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-header">
+        <div class="menu-icon">💻</div>
+        <div>
+          <h3>現代病・職業病への対応</h3>
+          <p>デスクワーク・VDT症候群・更年期障害など</p>
+        </div>
+      </div>
+      <div class="menu-body">
+        <p>パソコン作業による眼精疲労・頸肩腕症候群、また更年期障害など女性特有のお悩みにも、中医学の観点から丁寧に対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 料金 ── -->
+<section class="pricing" id="pricing">
+  <div class="center fade-up">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">料金<span>案内</span></h2>
+    <div class="divider"></div>
+    <p class="section-lead" style="margin-top:20px;">シンプルでわかりやすい料金体系です。</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="price-card fade-up">
+      <div class="price-icon">📋</div>
+      <div class="price-label">初診料</div>
+      <div class="price-amount">¥2,000<span class="price-unit"></span></div>
+      <p class="price-note">初回のカウンセリング・問診料です。2回目以降は不要です。</p>
+    </div>
+    <div class="price-card featured fade-up">
+      <div class="price-icon">✨</div>
+      <div class="price-label">治療費</div>
+      <div class="price-amount">¥5,000</div>
+      <p class="price-note" style="color:rgba(255,255,255,.7);">1回あたりの施術料金です。鍼灸・推拿・指圧を組み合わせて対応します。</p>
+    </div>
+    <div class="price-card fade-up">
+      <div class="price-icon">🎫</div>
+      <div class="price-label">回数券（10回）</div>
+      <div class="price-amount">¥40,000</div>
+      <p class="price-note">10回分のお得な回数券です。継続的なケアをご希望の方におすすめします。</p>
+    </div>
+  </div>
+  <div style="max-width:560px; margin:32px auto 0; background:#fff8e1; border-left:4px solid var(--gold); border-radius:8px; padding:16px 20px; font-size:.88rem; color:#7a5c00;">
+    ⚠️ <strong>注意事項</strong>：当治療院の施術は<strong>保険適用外（自由診療）</strong>です。<br>
+    <span style="font-size:.8rem; margin-top:4px; display:block; color:#9a7c00;">症状によって施術内容が異なる場合があります。詳しくはお電話にてご相談ください。</span>
+  </div>
+</section>
+
+<!-- ── 適応疾患 ── -->
+<section class="conditions" id="conditions">
+  <div class="conditions-inner">
+    <div class="conditions-text fade-up">
+      <div class="section-label">Conditions</div>
+      <h2 class="section-title">こんな症状に<br><span>対応しています</span></h2>
+      <div class="divider"></div>
+      <p class="section-lead" style="margin-top: 20px;">
+        鍼灸・推拿は幅広い症状・疾患に効果があります。<br>
+        お気軽にご相談ください。
+      </p>
+      <p style="font-size:.82rem; color:var(--text-sub); margin-bottom:20px;">WHO（世界保健機構）で効果が認められ、当治療院で治療実績のある疾患を掲載しています。</p>
+      <div class="conditions-grouped">
+        <div class="cond-group">
+          <div class="cond-group-title">😰 ストレスからくる症状</div>
+          <div class="conditions-list">
+            <span class="cond-tag">自律神経失調症</span>
+            <span class="cond-tag">心身症</span>
+            <span class="cond-tag">不眠症</span>
+            <span class="cond-tag">倦怠感</span>
+          </div>
+        </div>
+        <div class="cond-group">
+          <div class="cond-group-title">🌸 女性の病気</div>
+          <div class="conditions-list">
+            <span class="cond-tag">更年期障害</span>
+            <span class="cond-tag">生理不順</span>
+            <span class="cond-tag">冷え性</span>
+            <span class="cond-tag">不妊症</span>
+          </div>
+        </div>
+        <div class="cond-group">
+          <div class="cond-group-title">🦴 首・肩・胸の症状</div>
+          <div class="conditions-list">
+            <span class="cond-tag">肩こり</span>
+            <span class="cond-tag">五十肩</span>
+            <span class="cond-tag">寝違え</span>
+            <span class="cond-tag">むち打ち症</span>
+            <span class="cond-tag">肋間神経痛</span>
+          </div>
+        </div>
+        <div class="cond-group">
+          <div class="cond-group-title">🦵 手・足・腰の症状</div>
+          <div class="conditions-list">
+            <span class="cond-tag">腰痛</span>
+            <span class="cond-tag">ぎっくり腰</span>
+            <span class="cond-tag">坐骨神経痛</span>
+            <span class="cond-tag">ねんざ</span>
+            <span class="cond-tag">テニス肘</span>
+            <span class="cond-tag">腱鞘炎</span>
+          </div>
+        </div>
+        <div class="cond-group">
+          <div class="cond-group-title">🫁 消化器系</div>
+          <div class="conditions-list">
+            <span class="cond-tag">胃腸の虚弱体質</span>
+            <span class="cond-tag">食欲不振</span>
+          </div>
+        </div>
+        <div class="cond-group">
+          <div class="cond-group-title">🏥 その他</div>
+          <div class="conditions-list">
+            <span class="cond-tag">風邪</span>
+            <span class="cond-tag">気管支喘息</span>
+            <span class="cond-tag">アトピー性皮膚炎</span>
+            <span class="cond-tag">脳卒中後遺症</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:.8rem; color:var(--text-sub); margin-top:20px; line-height:1.8;">
+        ※ 針治療は、運動器疾患より内臓器疾患の方がよく効きます。<br>専門医の治療と併用することで、より良い効果が得られます。
+      </p>
+    </div>
+    <div class="conditions-img fade-up">🧘</div>
+  </div>
+</section>
+
+<!-- ── 院長紹介 ── -->
+<section class="director" id="director">
+  <div class="center fade-up" style="margin-bottom: 48px;">
+    <div class="section-label">Director</div>
+    <h2 class="section-title">院長<span>紹介</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="director-inner fade-up">
+    <div class="director-avatar">👨‍⚕️</div>
+    <div>
+      <div class="director-role">DIRECTOR / 院長</div>
+      <div class="director-name">黄 存仁</div>
+      <div class="director-name-ruby">こう そんじん</div>
+      <p class="director-desc">
+        1980年1月1日の開院以来、45年以上にわたり地域の皆様の健康をサポートしてまいりました。
+        中国伝統医学の知識と長年の臨床経験をもとに、鍼灸・推拿・指圧を組み合わせた
+        丁寧な施術を心がけています。
+      </p>
+      <p class="director-desc">
+        「症状の根本原因を見極め、身体全体のバランスを整えること」を治療方針とし、
+        一人ひとりの患者様に真摯に向き合っています。
+        どうぞお気軽にご相談ください。
+      </p>
+      <div class="director-tags">
+        <span class="tag">鍼灸</span>
+        <span class="tag">推拿・指圧</span>
+        <span class="tag">慢性疾患</span>
+        <span class="tag">更年期障害</span>
+        <span class="tag">予防医学</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── アクセス ── -->
+<section class="access" id="access">
+  <div class="fade-up">
+    <div class="section-label">Access</div>
+    <h2 class="section-title">アクセス・<span>営業情報</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="access-inner" style="margin-top: 48px;">
+    <div class="fade-up">
+      <ul class="info-list">
+        <li>
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">住所</div>
+            <div class="info-value">〒211-0004<br>神奈川県川崎市新丸子東１－７７１</div>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">🚉</span>
+          <div>
+            <div class="info-label">最寄り駅</div>
+            <div class="info-value">
+              東急東横線「新丸子駅」<br>
+              JR南武線「武蔵小杉駅」
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">電話番号</div>
+            <div class="info-value"><a href="tel:0444332050">044-433-2050</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">🕐</span>
+          <div>
+            <div class="info-label">営業時間</div>
+            <div class="info-value">
+              月・水・金<br>
+              　午前　9:00 〜 12:00<br>
+              　午後　13:30 〜 16:30<br>
+              　夜間　18:00 〜 21:00<br><br>
+              火・木<br>
+              　午前　9:00 〜 12:00<br>
+              　午後　13:30 〜 18:30<br><br>
+              土<br>
+              　午前　9:00 〜 12:00<br>
+              　午後　13:30 〜 16:30
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon">🚫</span>
+          <div>
+            <div class="info-label">定休日</div>
+            <div class="info-value">日曜日・祝日</div>
+            <div class="closed-note">⚠️ 休診のお知らせ：4月15日〜4月24日 休診</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="fade-up">
+      <div style="border-radius:16px; overflow:hidden; box-shadow:var(--shadow); aspect-ratio:4/3;">
+        <iframe
+          src="https://maps.google.com/maps?q=35.580879,139.662475&z=17&output=embed"
+          width="100%" height="100%" style="border:0; display:block;"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p style="text-align:center; margin-top:12px;">
+        <a href="https://www.google.com/maps/place/%E3%83%8F%E3%83%BC%E3%83%96%E4%B8%AD%E5%9B%BD%E6%B2%BB%E7%99%82%E9%99%A2/@35.580879,139.662475,17z" target="_blank" rel="noopener" class="map-link-btn">Googleマップで開く</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── コラム ── -->
+<section class="column" id="column">
+  <div class="center fade-up">
+    <div class="section-label">Column</div>
+    <h2 class="section-title">健康<span>コラム</span></h2>
+    <div class="divider"></div>
+    <p class="section-lead" style="margin-top:20px;">
+      中国伝統医学の知識をわかりやすくお伝えします。
+    </p>
+  </div>
+  <div class="column-grid">
+    <div class="column-card wide fade-up">
+      <div class="column-icon">📋</div>
+      <h3>治療方針</h3>
+      <p class="summary">健康な体は、バランスのよい血液の流れによって維持されています。成人の体の中には約４リットルの血液があり、この血液が生命を維持するため、全物質をベルトコンベアーのように必要なところに送り込んでいるのです。</p>
+      <div class="column-full-text" id="chiryoText">
+        <p>　睡眠時の血液の流れが、その時のその人の最低必要な量です。人間が活動すると各器官の働きが活発になります。その時血液の流れは、必要に応じて変化します。なにせ血液の量は決まっていますから、それをどうやってバランスよく供給するかが重要です。</p>
+        <br>
+        <p>　例えば脳の血圧は他の器官より高くなっています。それは、全体重の十分の一しかないところに常に全血液量の三分の一の血液量を送り込まなければならないからです。運動したり緊張したりすると脈拍が多くなり血圧が高くなります。これは血液の流れを速くし、圧力を高めて、各器官に時間あたりの量を多くするためです。</p>
+        <br>
+        <p>　血液の中にあるエネルギー源は３０分ぐらいしか有りません。ちょうど自動車のバッテリーのようなもので、エネルギーを使いながらなおかつ補充していかなければなりません。そして与えるだけでなく、老廃物を同時に排泄しなければなりません。これらの働きをさせる物質の工場は、五蔵六腑が協調して働いてバランスを取りながら作り出しているのです。</p>
+        <br>
+        <p>　人間の身体は、このような動きを瞬時にコントロールしながら生命を維持しているのです。又、シフトダウンを防ぐため何重にもコントロールシステムを駆使してシフトダウンを押さえています。身体の能力は、訓練によって高めることができます。しかし無限ではありません。有限だからこそ問題が発生するのです。</p>
+        <br>
+        <p>　人間の身体は、非常にデリケートな細胞が集まって、各器官を作りその集合体で作られているのです。各器官にはそれぞれの許容範囲が有ります。又、血液の量も限られ、その時必要な器官に重点的に配分されます。でもその器官自身にも許容範囲がありますので、過激な活動をすれば血液から供給される物質が足りなくなり、問題が発生します。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('chiryoText', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">🪡</div>
+      <h3>針治療とは</h3>
+      <p class="summary">針治療は病原因子を取り除く治療ではありません。針でツボを刺激し、患者さん自身が持っている自然治癒力を最大限に引き出して病気を治す治療法です。何千年にもわたる治療経験を集約した、実績ある医療です。</p>
+      <div class="column-full-text" id="hariText">
+        <p><strong>針治療でなぜ病気が治るのか？</strong><br>
+        針治療は、病気の原因となる病原因子を取り除く治療ではありません。針で患者さんのツボを刺激して、患者自身の持っている自然治癒力を最大限に引き出して病気を治す治療方法です。人間の体は日々再生を繰り返し生命を維持しています。小腸はだいたい24時間で細胞が更新し、脳を除いた体全体は3年で新しい細胞に置き換わります。針治療は、この体のシステムを利用して何千年にもわたる治療の経験を集約して生まれた治療方法です。</p>
+        <br>
+        <p><strong>中国針と日本針</strong><br>
+        根本的な違いは、日中間の行政の違いから来る勉強方法です。日本の針治療は「医療類似行為」と定められており、治療はできても診断はできません。一方、中国の針治療は「医療行為」であり、鍼灸師は医師として現代医学の粋を自由に使いこなして日々臨床試験を行えます。その成果の一つが針麻酔です。</p>
+        <br>
+        <p><strong>針治療は、どんな疾患に適切か？</strong><br>
+        体内部の変調から来る更年期障害・眼精疲労、過労から来る数々の症状、神経症から来る体の変調、感染症の併用治療などに適しています。</p>
+        <br>
+        <p><strong>中高年と若者の違い</strong><br>
+        針治療はその人の治す力を利用して治療しますので、同じ疾患なら若い人ほど速く治ります。20代と50代で比較しても何倍かの差が出ます。</p>
+        <br>
+        <p><strong>針治療と按摩・マッサージの違い</strong><br>
+        どちらも自然治癒力を引き出す点は同じです。按摩は一度に一箇所しか押せませんが、針は必要なツボを同時に打つことが可能です。ですから、針と按摩を併用して治療すると効果が高まります。</p>
+        <br>
+        <p style="text-align:right; color:var(--green-dark); font-weight:700;">院長　黄存仁</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('hariText', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">💻</div>
+      <h3>パソコンで仕事をしている方々へ</h3>
+      <p class="summary">OA機器を使用して仕事をしている方が陥りやすい、眼精疲労・肩こり・食欲不振・全身の疲労感・頭痛・不眠・冷え性等の症状について解説します。単に眼精疲労と放っておくと、重大な段階へ移行することがあります。</p>
+      <div class="column-full-text" id="pcText">
+        <p><strong>《原因》</strong><br>
+        健康な体は、バランスのよい血液の流れによって維持されています。成人の体には約４リットルの血液があり、この血液が生命を維持するため全物質を必要なところに送り込んでいます。各器官にはそれぞれ許容範囲があり、過激な活動をすれば供給される物質が足りなくなってシフトダウンします。この身体のシフトダウンを適切に処理しないと、疲労・過労・さらには病気へとつながっていくのです。</p>
+        <br>
+        <p><strong>《段階別症状の変化》</strong></p>
+        <br>
+        <p><strong>・第一段階</strong><br>
+        パソコンを４５分以上続けて画面を見ると焦点が合わなくなります。１０分ほど目を休ませると回復します。</p>
+        <br>
+        <p><strong>・第二段階</strong><br>
+        目が充血し、同時に肩がこり始めます。身体からの「休みなさい」というサインです。仕事を止めて充分に休憩してください。この段階を無視すると疲労から過労に移行します。</p>
+        <br>
+        <p><strong>・第三段階</strong><br>
+        過労になると、朝起きても疲れがとれず、仕事をしてもすぐ疲れてしまいます。続くと最初に胃腸障害（食欲不振・胃もたれ等）が起こります。さらに一日中目がかすみ、注意力散漫になり、免疫力の低下で感染しやすくなります。腱鞘炎にもなりやすい段階です。</p>
+        <br>
+        <p><strong>・第四段階</strong><br>
+        睡眠障害・慢性疲労感・冷え性が現れ、女性ではホルモンバランスが変調をきたし、生理不順・不妊症・神経障害等が起こります。</p>
+        <br>
+        <p><strong>・第五段階</strong><br>
+        臓器の中でも一番弱い部分から障害が出て、入院治療が必要なほど悪化した状態です。</p>
+        <br>
+        <p><strong>《治療法》</strong></p>
+        <p>第一段階：こまめに小休止できる環境を自分で作ってください。８時間の勤務はマラソンのようなもの、スタミナ配分が大切です。<br>
+        第二段階：温かいタオルで目を湿布し、早めに信頼できる治療院で身体をほぐしてください。<br>
+        第三段階：２〜３日ゆっくり休養するか、至急来院して治療してください。放置すると第４〜５段階に移行します。<br>
+        第四段階：内科で診療しながら針治療を併用してください。薬と針治療の併用で効果が大きくなります。<br>
+        第五段階：過労死と隣り合わせの状態です。すぐに治療を受けてください。</p>
+        <br>
+        <p style="font-weight:700; color:var(--green-dark);">あなたは今どの段階にいますか？気になる症状があれば、お気軽にご相談ください。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('pcText', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">🌸</div>
+      <h3>更年期障害の治療秘話</h3>
+      <p class="summary">更年期障害・若年性更年期障害の治療では、同じツボを使いながらも年齢によって作用が異なります。急激なホルモン低下を抑え、徐々に体が楽になっていきます。大方の患者さんは２〜３ヶ月で普通の日常生活に戻っていきます。</p>
+      <div class="column-full-text" id="konenText">
+        <p>　当治療院では、若年性更年期障害と更年期障害の治療は、同じツボを使います。その結果、若年性更年期障害の人は、徐々に生理が来て正常になります。更年期の人は、急激なホルモン低下を押さえ徐々にホルモンが低下し、更年期を押さえることができます。</p>
+        <br>
+        <p>　同じツボを使って治療しても年齢によって作用が違います。この例を見ても解るように、針治療は本人の身体で治す治療なのです。けして本人の身体が要求している以上のことはできないのです。</p>
+        <br>
+        <p>　よく更年期になりかけの50代半ばのご婦人が、全身倦怠・のぼせ・肩の張りなどの症状で来院してきます。このとき必ず生理用品を準備するようお願い致します。何例かの患者さんは、治療後に来なかったはずの生理が来ます。その後、嘘のように身体が楽になってきます。</p>
+        <br>
+        <p>　若年性更年期障害のときもそうです。この時は、その後順調に生理が始まります。こんな時、よく更年期のご婦人に冗談でお叱りを受けます。「ようやく自由になったのに、また来させてしまって」等々。</p>
+        <br>
+        <p>　大方の患者さんは、一月ワンクール終わるごとに、薄皮をはぐように良くなっていく感じがすると言います。だいたい２〜３ヶ月で普通の日常生活に戻っていきます。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('konenText', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">🛡️</div>
+      <h3>予防医学と鍼灸マッサージ（前編）</h3>
+      <p class="summary">今、日本は空前の健康ブームです。古来から中国は、漢方医学を通じて人々の健康に関わり合ってきました。鍼灸マッサージは、人体が本来持っている自然治癒力を主眼にした治療で、何千年にもわたって進化し続けている経験医療です。</p>
+      <div class="column-full-text" id="yoboText1">
+        <p>　古来から中国は、漢方医学を通じて、人々の健康に関わり合ってきました。そして当時の哲学、陰陽五行学を応用して、自然との中で健康を考えてきました。二千年以上も前に、"素門（そもん）"、"霊枢（れいすう）"という医学の書を完成しました。この本は、当時の哲学を応用して書かれています。紙がない時代で木簡で書いたので、一つの単語に色々な意味を持たせました。又、句読点が曖昧なので、読み方によってはまるっきり違った意味になってしまいます。</p><br>
+        <p>　現代の中国人でもなかなか理解できません。それでもこの本は、何百年にもわたる、医師の実践治療から生まれたデータを集大成しています。現在でもバイブルというべきものです。その後の漢方の「医学書」は、この本から得られた考え方から逸脱していません。この本を現代の用語に置き換えて読んでみても、大儀は現代医学に通じるところが多々あります。</p><br>
+        <p>　漢方医学も現代医学も、人の身体を治すことには変わりがありません。現在、中国では"中西結合（ちゅうせいけつごう：中国医学と西洋医学の結合）"を実践することで、医学の発展に大いに貢献しています。</p><br>
+        <p>　鍼灸マッサージと漢方薬は、人の身体を診断して、"証"という見立てをします。処方として漢方薬を出すか、鍼灸をするかに分かれます。鍼灸マッサージは、主に人体が本来持っている、自然治癒力を主眼にした治療で、何千年にもわたって進化しつづけている経験医療です。健康医療においてこれほど経験のある治療法は、例が有りません。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('yoboText1', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">🔬</div>
+      <h3>予防医学と鍼灸マッサージ（後編）</h3>
+      <p class="summary">当治療院では20年以上継続して来院されている患者さんが複数いらっしゃいます。予防医学の神髄は"養精（ようせい）"と"養形（ようけい）"——鍛えられた体と柔軟な精神力を持って、初めて心身の健康を保つことができます。</p>
+      <div class="column-full-text" id="yoboText2">
+        <p>　当治療院では現在週２〜３回の割合で予防のために治療に来ている患者さんで、２０年以上続けて来院している患者さんが２人、１５年〜２０年未満の患者さんが５人、１０年〜１５年未満が５人、１０年未満の方が多数います。私はこの方たちとの関わりの中で、鍼灸マッサージがいかに予防に役立つか実感致しました。</p><br>
+        <p><strong>１．"養精"・"養形"</strong><br>
+        "養精"とは、自己の精神のバランスを常に保って、自己と自然環境・社会環境・人間環境との釣り合いを取ることです。"養形"とは、現在の自分の置かれている環境に合わせて体を鍛えることです。鍛えられた体と柔軟な精神力を持って、初めて心身の健康を保つことができます。</p><br>
+        <p><strong>２．"内三宝"（精・気・神）</strong><br>
+        "精"とは先天（DNA）と後天（栄養素）に分けて考えます。この二つの要素がうまく絡み合って五臓六腑を動かし生命を維持しています。"気"は人体の各器官がバランスよく動いている状態を指します。"神"は広義には自己存続の信念、狭義には精神・意志・思考です。</p><br>
+        <p><strong>３．当治療院の患者さんの共通点</strong><br>
+        ①各分野で信念を持って活躍し、生きていく喜びを感じている方。<br>
+        ②治療方針を正しく理解し、「今、何を目的として治療しているか」がわかる方。<br>
+        ③週２〜３回通院し、専門医の治療と鍼灸を積極的に併用している方。</p><br>
+        <p><strong>院長の心構え</strong><br>
+        「健康」とは：日々の健康が積み重なって、未来に続いていくこと。<br>
+        「治療」にあたって：患者さんが持って生まれた自然治癒力を充分に引き出すこと。患者さんが主役であることを忘れないこと。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('yoboText2', this)">続きを読む ▼</button>
+    </div>
+    <div class="column-card wide fade-up">
+      <div class="column-icon">😴</div>
+      <h3>ナップ（仮眠）ブレークは４千円の得</h3>
+      <p class="summary">昼食後に頭がボーっとして集中力が欠ける、胃の調子がおかしい——そんな方にナップブレークをお薦めします。たった15分の仮眠が、当治療院で一回治療したのと同じ効果を現します。</p>
+      <div class="column-full-text" id="napText">
+        <p>　最近、昼食後に頭がボーっとして集中力が欠け、胃の調子がおかしいという患者さんが増えてきました。特に真面目な若いOL患者さんに多いです。このような方にナップブレークをお薦め致します。</p>
+        <br>
+        <p>　針治療は、あくまでも患者さん本人の自然治癒力で、身体のバランスを整えて健康な体にする治療です。常日頃から体の変調をとらえて調整することが肝心です。</p>
+        <br>
+        <p>　頭がボーっとしたり胃の調子が悪くなったとき、１５分でもいいですから、場所を選ばずナップブレークをしてください。この仮眠中に自分自身の身体がバランスを取ってくれて身体がすっきりします。</p>
+        <br>
+        <p style="font-weight:700; color:var(--green-dark);">仮眠を罪悪視しないでください。</p>
+        <br>
+        <p>　ナップブレークの効果は、当治療院で一回治療したのと同じ効果を現します。「ナップブレーク」は、自分のリズムに合わせて睡眠をとることで、仕事の効率化につなげる現代の成果——実力主義時代の重要なキーワードなのです。</p>
+      </div>
+      <button class="read-more-btn" onclick="toggleText('napText', this)">続きを読む ▼</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTAバナー ── -->
+<section class="cta-banner">
+  <div class="fade-up">
+    <h2>まずはお電話でご相談ください</h2>
+    <p>初診の方もお気軽にどうぞ。初診料 ¥2,000 / 治療費 ¥5,000</p>
+    <div class="cta-tel"><a href="tel:0444332050">044-433-2050</a></div>
+    <div class="cta-hours">定休日：日曜・祝日</div>
+  </div>
+</section>
+
+<!-- ── フッター ── -->
+<footer>
+  <div class="footer-logo">ハーブ中国治療院</div>
+  <div class="footer-sub">鍼灸・推拿（あんま・マッサージ・指圧）</div>
+  <div class="footer-est">1980年1月1日 開設</div>
+  <div class="footer-links">
+    <a href="#features">当院について</a>
+    <a href="#menu">施術メニュー</a>
+    <a href="#pricing">料金</a>
+    <a href="#conditions">適応疾患</a>
+    <a href="#director">院長紹介</a>
+    <a href="#access">アクセス</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 ハーブ中国治療院. All rights reserved.</div>
+</footer>
+
+<script>
+  // 桜の花びら生成
+  const wrap = document.getElementById('sakuraWrap');
+  const colors = ['#ffb7c5','#ffc8d5','#ffdde5','#ff9db5','#ffeef3'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 10;
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      width: ${size}px;
+      height: ${size * .85}px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration: ${6 + Math.random() * 10}s;
+      animation-delay: ${-Math.random() * 12}s;
+      opacity: ${0.5 + Math.random() * 0.5};
+      transform: rotate(${Math.random()*360}deg);
+    `;
+    wrap.appendChild(p);
+  }
+
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.getElementById('nav');
+  hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // 続きを読む トグル
+  function toggleText(id, btn) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+    btn.textContent = el.classList.contains('open') ? '閉じる ▲' : '続きを読む ▼';
+  }
+
+  // スクロールフェードイン
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
